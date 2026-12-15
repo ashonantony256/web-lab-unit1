@@ -1,0 +1,27 @@
+<form id="reg" novalidate>
+  Name: <input id="name"><span id="e1" style="color:red"></span><br>
+  Email: <input id="email"><span id="e2" style="color:red"></span><br>
+  Mobile: <input id="mobile"><span id="e3" style="color:red"></span><br>
+  Password: <input type="password" id="pwd"><span id="e4" style="color:red"></span><br>
+  Confirm: <input type="password" id="cpwd"><span id="e5" style="color:red"></span><br>
+  <button>Register</button>
+</form>
+<script>
+document.getElementById("reg").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const rules = [
+    ["e1", /^[A-Za-z ]{3,}$/.test(v("name")), "Letters only, min 3"],
+    ["e2", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email")), "Invalid email"],
+    ["e3", /^[6-9]\d{9}$/.test(v("mobile")), "Enter 10-digit mobile"],
+    ["e4", /^(?=.*[A-Z])(?=.*\d).{8,}$/.test(v("pwd")), "Min 8 chars, 1 capital, 1 digit"],
+    ["e5", v("pwd") === v("cpwd") && v("cpwd") !== "", "Passwords do not match"]
+  ];
+  let ok = true;
+  rules.forEach(([id, pass, msg]) => {
+    document.getElementById(id).textContent = pass ? "" : " " + msg;
+    if (!pass) ok = false;
+  });
+  if (ok) alert("Registration successful");
+});
+</script>
